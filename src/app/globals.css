@@ -45,6 +45,9 @@
   --color-accent: var(--accent);
 
   --color-destructive: var(--destructive);
+
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
 }
 
 @media (prefers-color-scheme: dark) {
