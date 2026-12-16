@@ -1,10 +1,11 @@
+import { DemoReady } from "@/components/demo-ready";
+import { primaryFont, secondaryFont } from "@/lib/fonts";
+import { cn } from "cn";
 import type { Metadata } from "next";
 import "./globals.css";
-import { cn } from "cn";
-import { primaryFont, secondaryFont } from "@/lib/fonts";
 
 export const metadata: Metadata = {
-  title: "burakdev",
+  title: "justcodebase",
   description: "Collection of blog experiments",
 };
 
@@ -12,10 +13,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${primaryFont.className} ${secondaryFont.variable} h-full antialiased`}
+      className={cn(
+        primaryFont.className,
+        secondaryFont.variable,
+        "antialiased",
+      )}
     >
-      <body className={cn("min-h-full flex flex-col")}>
-        <main>{children}</main>
+      <body className="overflow-x-hidden overflow-y-scroll h-screen w-full scrollbar-custom">
+        {children}
+        <DemoReady />
       </body>
     </html>
   );

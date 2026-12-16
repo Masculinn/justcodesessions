@@ -1,12 +1,24 @@
 # Just Codebase
 
-Interactive illustrations for [burakdev](https://burakdev.com/blogs). Each demo has a standalone URL on `https://justcodebase.netlify.app` that also works inside the editor and blog.
+My collection of small UI experiments for [burakdev](https://burakdev.com/blogs). I use these demos in my writing so you can try an interaction while you read or open it in a tab of its own.
 
-## Add a demo
+**[Explore the demos](#discovery)** · [Read the blog](https://burakdev.com/blogs) · [Visit Just Codebase](https://justcodebase.netlify.app/)
 
-1. Create a page under `src/app/demos/<slug>/page.tsx` and link it from `src/app/page.tsx`. See `src/app/demos/easing/page.tsx` for a working example. Keep the path stable once a post links to it.
-2. Render `<DemoReady />` from `@/components/demo-ready` inside the interactive content. For asynchronous content, pass `ready={isReady}` or mount the marker inside the resolved Suspense boundary. Keep it out of the loading fallback and shared layout.
-3. Run `npm run dev` and check the route at `http://localhost:44283/demos/<slug>`. Test both a phone-width viewport and the default 420px frame height.
-4. Deploy the demo first. Paste its production URL into an empty editor paragraph, or use `/iframe` with the path. Set a descriptive title and adjust the dimensions as needed. Publish the article and rebuild the static blog.
+## Discovery
 
-The marker waits for hydration, window load and fonts, then sends the public `justcodebase:ready` message to the parent. It does nothing in a standalone tab. Without that signal the blog offers a retry after 20 seconds. The caption always opens the original URL.
+### One gallery, six variations
+
+*16 November 2026 · CSS Grid · Motion Provider*
+
+How much does timing change the way a gallery feels? I kept the same 48 photos and grid layout across six versions so you can compare the motion.
+
+| # | Live demo | What to look for |
+|:--|:----------|:-----------------|
+| 01 | [Static grid](https://justcodebase.netlify.app/experiments/16-11-2026/1) | Resize the window and watch the same tiles fit into two, three, four, or six columns. |
+| 02 | [Fade and blur](https://justcodebase.netlify.app/experiments/16-11-2026/2) | Images rise into focus with a slight delay between tiles. |
+| 03 | [Replay on scroll](https://justcodebase.netlify.app/experiments/16-11-2026/3) | Scroll past a tile, then bring it back into view to replay its entrance. |
+| 04 | [Upward slide](https://justcodebase.netlify.app/experiments/16-11-2026/4) | An extra slide gives each tile more distance to travel as it appears. |
+| 05 | [Alternating directions](https://justcodebase.netlify.app/experiments/16-11-2026/5) | Successive images enter from opposite sides and sharpen as they move. |
+| 06 | [Scroll progress](https://justcodebase.netlify.app/experiments/16-11-2026/6) | Scroll slowly, then reverse direction to move the animation backward. |
+
+**Try a side-by-side comparison.** Open [Alternating directions](https://justcodebase.netlify.app/experiments/16-11-2026/5) and [Scroll progress](https://justcodebase.netlify.app/experiments/16-11-2026/6). Scroll halfway through an entrance and stop. In the first tab, the tiles finish moving. In the second, they pause with you.
